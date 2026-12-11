@@ -23,7 +23,7 @@ rem VS 2026 (18.x) ships toolset v145, VS 2022 (17.x) ships v143
 set "TOOLSET=v143"
 for /f "usebackq tokens=1 delims=." %%v in (`"%VSWHERE%" -latest -property installationVersion`) do if "%%v"=="18" set "TOOLSET=v145"
 
-"%MSBUILD%" simplewall.vcxproj -restore -p:RestorePackagesConfig=true -p:Configuration=Release -p:Platform=x64 -p:PlatformToolset=%TOOLSET% "-p:OutDir=%~dp0bin\64\\" "-p:SolutionDir=%~dp0\" -verbosity:minimal -nologo
+"%MSBUILD%" NapWall.vcxproj -restore -p:RestorePackagesConfig=true -p:Configuration=Release -p:Platform=x64 -p:PlatformToolset=%TOOLSET% "-p:OutDir=%~dp0bin\64\\" "-p:SolutionDir=%~dp0\" -verbosity:minimal -nologo
 if %ERRORLEVEL% neq 0 goto end
 
 echo.

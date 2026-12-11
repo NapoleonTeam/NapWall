@@ -1,6 +1,6 @@
-// NapWall (NAPLEON WALL) - based on simplewall
+// NapWall (NAPLEON WALL)
 // Copyright (c) 2026 NAPLEON (NapWall changes)
-// Copyright (c) 2019-2024 Henry++ (simplewall, GPL-3.0)
+// Copyright (c) 2019-2024 Henry++ (GPL-3.0)
 
 #include "global.h"
 
@@ -244,7 +244,7 @@ VOID _app_db_parse_app (
 		return;
 
 	// workaround for native paths
-	// https://github.com/henrypp/simplewall/issues/817
+	// upstream issue #817
 	if (_r_str_isstartswith2 (&path->sr, L"\\device\\", TRUE))
 	{
 		dos_path = _r_path_dospathfromnt (path);

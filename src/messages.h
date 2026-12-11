@@ -1,6 +1,6 @@
-// NapWall (NAPLEON WALL) - based on simplewall
+// NapWall (NAPLEON WALL)
 // Copyright (c) 2026 NAPLEON (NapWall changes)
-// Copyright (c) 2021-2024 Henry++ (simplewall, GPL-3.0)
+// Copyright (c) 2021-2024 Henry++ (GPL-3.0)
 
 #pragma once
 

@@ -873,7 +873,7 @@ HWND _r_app_createwindow (
 	_r_wnd_sendmessage (hwnd, 0, RM_INITIALIZE_POST, 0, 0);
 
 	// NapWall: no automatic update check (there is no NapWall update server,
-	// and the upstream one would replace NapWall with simplewall)
+	// and the upstream one would replace NapWall with the upstream name)
 
 	return hwnd;
 }

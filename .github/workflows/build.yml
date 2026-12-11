@@ -31,7 +31,7 @@ jobs:
       - name: Build Release x64
         shell: pwsh
         run: >
-          msbuild simplewall.vcxproj -restore
+          msbuild NapWall.vcxproj -restore
           -p:RestorePackagesConfig=true
           -p:Configuration=Release
           -p:Platform=x64

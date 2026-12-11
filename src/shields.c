@@ -33,7 +33,7 @@
 #define NW_MAX_ATTEMPTS 5
 #define NW_LOCKOUT_MS 30000
 
-// explicit 64-bit weights: above every simplewall filter (uint8 weights map to the top 4 bits)
+// explicit 64-bit weights: above every base filter (uint8 weights map to the top 4 bits)
 #define NW_WEIGHT_LOOPBACK 0xFFFFFFFFFFFFFF00ULL
 #define NW_WEIGHT_PANIC (NW_WEIGHT_LOOPBACK - 1)
 #define NW_WEIGHT_LATERAL (NW_WEIGHT_LOOPBACK - 2)

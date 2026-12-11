@@ -1,4 +1,4 @@
-// simplewall
+// NapWall (NAPLEON WALL)
 // Copyright (c) 2012-2021 dmex
 // Copyright (c) 2021-2024 Henry++
 

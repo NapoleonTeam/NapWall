@@ -734,14 +734,14 @@ FORCEINLINE LPCWSTR _r_app_getcopyright ()
 
 FORCEINLINE LPCWSTR _r_app_getdonate_url ()
 {
-	// NapWall: no donation page; points to the upstream project credit
-	return L"https://github.com/henrypp/simplewall";
+	// NapWall: no donation page; points to the project page
+	return L"https://github.com/NapoleonTeam/NapWall";
 }
 
 FORCEINLINE LPCWSTR _r_app_getwebsite_url ()
 {
-	// NapWall: upstream source (GPL-3.0 attribution)
-	return L"https://github.com/henrypp/simplewall";
+	// NapWall: project page and source code
+	return L"https://github.com/NapoleonTeam/NapWall";
 }
 
 FORCEINLINE LPCWSTR _r_app_getupdate_url ()

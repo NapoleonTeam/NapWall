@@ -19,7 +19,7 @@
 
 #define APP_NAME L"NapWall"
 #define APP_EXE L"NapWall.exe"
-#define APP_VERSION L"1.0.0"
+#define APP_VERSION L"1.0.1"
 #define APP_PUBLISHER L"NAPLEON"
 #define UNINSTALL_KEY L"Software\\Microsoft\\Windows\\CurrentVersion\\Uninstall\\NapWall"
 
@@ -179,27 +179,6 @@ static DWORD RunAndWait (LPCWSTR exe, LPCWSTR args, DWORD timeout)
 	return code;
 }
 
-// keeps rules from an older simplewall based setup
-static void MigrateProfile (void)
-{
-	WCHAR old_dir[MAX_PATH], new_dir[MAX_PATH], from[MAX_PATH], to[MAX_PATH];
-
-	if (!KnownPath (&FOLDERID_RoamingAppData, L"\\Henry++\\simplewall", old_dir))
-		return;
-
-	if (!KnownPath (&FOLDERID_RoamingAppData, L"\\NAPLEON\\NapWall", new_dir))
-		return;
-
-	swprintf_s (from, MAX_PATH, L"%s\\profile.xml", old_dir);
-	swprintf_s (to, MAX_PATH, L"%s\\profile.xml", new_dir);
-
-	if (GetFileAttributesW (from) == INVALID_FILE_ATTRIBUTES || GetFileAttributesW (to) != INVALID_FILE_ATTRIBUTES)
-		return;
-
-	SHCreateDirectoryExW (NULL, new_dir, NULL);
-	CopyFileW (from, to, TRUE);
-}
-
 static void SetStatus (LPCWSTR text, int progress)
 {
 	wcscpy_s (g_status, _countof (g_status), text);
@@ -243,9 +222,6 @@ static BOOL Install (void)
 
 	if (_wcsicmp (self, link))
 		CopyFileW (self, link, FALSE);
-
-	SetStatus (L"Keeping your existing rules\x2026", 55);
-	MigrateProfile ();
 
 	SetStatus (L"Adding shortcuts\x2026", 70);
 

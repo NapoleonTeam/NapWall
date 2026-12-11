@@ -1,5 +1,5 @@
 <?xml version="1.0" ?>
-<!--Internal rules for simplewall-->
+<!--Internal rules for NapWall-->
 <!--Minimum required version is 3.8-->
 <root timestamp="1717635779" type="4" version="5">
 	<rules_system>

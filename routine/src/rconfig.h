@@ -105,7 +105,7 @@
 	L"the <a href=\"https://www.gnu.org/licenses/gpl-3.0.html\">GNU General Public License 3</a> " \
 	L"as published by the Free Software Foundation."
 
-#define APP_ABOUT_DONATE L"Includes code from <a href=\"https://github.com/henrypp/simplewall\">simplewall</a> \x00A9 2016-2024 Henry++, used under GPL-3.0."
+#define APP_ABOUT_DONATE L"Includes code \x00A9 2016-2024 Henry++, used under GPL-3.0. Source: <a href=\"https://github.com/NapoleonTeam/NapWall\">github.com/NapoleonTeam/NapWall</a>"
 
 #define APP_EXCEPTION_TITLE L"Exception raised :("
 

@@ -25,8 +25,7 @@ the same low-level system Windows itself filters traffic with, so its rules keep
 By default NapWall blocks **every** program. A program reaches the network only after you allow it, from the
 alert that pops up or from the Applications page. Administrator rights are required.
 
-NapWall is a fork of [simplewall](https://github.com/henrypp/simplewall) by Henry++, rebuilt around a new
-"command center" interface and extended with its own protection features.
+NapWall is built around a "command center" interface and its own protection features.
 
 ### Features:
 - **Command center UI** — a single dark interface for everything, no classic dialogs
@@ -80,8 +79,7 @@ A: Everything. You allow programs one by one; you do not need rules to block som
 A: Yes. They work independently; you do not need to turn Windows Firewall off.
 
 ### Credits:
-NapWall is based on **simplewall** © 2016-2024 Henry++, used under the GNU General Public License v3.
-Original project: [github.com/henrypp/simplewall](https://github.com/henrypp/simplewall).
+NapWall includes code © 2016-2024 Henry++, used under the GNU General Public License v3.
 
 NapWall is free software: you can redistribute it and/or modify it under the terms of the
 [GNU General Public License v3](https://www.gnu.org/licenses/gpl-3.0.html).

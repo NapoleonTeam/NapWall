@@ -8,8 +8,8 @@
 1 RT_MANIFEST "setup.manifest"
 
 VS_VERSION_INFO VERSIONINFO
-FILEVERSION 1,0,0,0
-PRODUCTVERSION 1,0,0,0
+FILEVERSION 1,0,1,0
+PRODUCTVERSION 1,0,1,0
 FILEOS VOS__WINDOWS32
 FILETYPE VFT_APP
 BEGIN
@@ -19,10 +19,10 @@ BEGIN
 		BEGIN
 			VALUE "CompanyName", "NAPLEON"
 			VALUE "FileDescription", "NapWall Setup"
-			VALUE "FileVersion", "1.0.0"
+			VALUE "FileVersion", "1.0.1"
 			VALUE "LegalCopyright", "(c) 2026 NAPLEON. GPL-3.0."
 			VALUE "ProductName", "NapWall"
-			VALUE "ProductVersion", "1.0.0"
+			VALUE "ProductVersion", "1.0.1"
 		END
 	END
 	BLOCK "VarFileInfo"

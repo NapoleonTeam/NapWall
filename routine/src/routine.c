@@ -6078,7 +6078,7 @@ PR_STRING _r_path_resolvedeviceprefix (
 // Device map link resolution does not resolve custom FS.
 // Workaround this thing using \\GLOBAL?? objects enumeration. (HACK!!!)
 //
-// https://github.com/henrypp/simplewall/issues/817
+// upstream issue #817
 // https://github.com/maharmstone/btrfs/issues/324
 
 _Ret_maybenull_

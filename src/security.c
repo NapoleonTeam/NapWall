@@ -1,6 +1,6 @@
-// NapWall (NAPLEON WALL) - based on simplewall
+// NapWall (NAPLEON WALL)
 // Copyright (c) 2026 NAPLEON (NapWall changes)
-// Copyright (c) 2020-2024 Henry++ (simplewall, GPL-3.0)
+// Copyright (c) 2020-2024 Henry++ (GPL-3.0)
 
 #include "global.h"
 
@@ -72,10 +72,10 @@ PACL _app_createaccesscontrollist (
 		{
 			// versions of SW before v3.0.5 added Carte blanche for current user
 			//
-			// src: https://github.com/henrypp/simplewall/blob/v.2.3.12/src/main.cpp#L8273
-			// src: https://github.com/henrypp/simplewall/blob/v.2.3.13/src/main.cpp#L8354
-			// src: https://github.com/henrypp/simplewall/blob/v.2.4.6/src/main.cpp#L8828
-			// src: https://github.com/henrypp/simplewall/blob/v.3.0.5/src/wfp.cpp#L109
+			// src: upstream v.2.3.12 main.cpp#L8273
+			// src: upstream v.2.3.13 main.cpp#L8354
+			// src: upstream v.2.4.6 main.cpp#L8828
+			// src: upstream v.3.0.5 wfp.cpp#L109
 			if (RtlEqualSid (&ace->SidStart, config.builtin_current_sid))
 			{
 				if ((ace->Mask & (FWPM_GENERIC_EXECUTE | FWPM_GENERIC_WRITE | DELETE | WRITE_DAC | WRITE_OWNER)) != 0)
@@ -84,9 +84,9 @@ PACL _app_createaccesscontrollist (
 
 			// versions of SW before v3.1.1 added Carte blanche for Everyone
 			//
-			// src: https://github.com/henrypp/simplewall/blob/v.2.4.6/src/main.cpp#L8833
-			// src: https://github.com/henrypp/simplewall/blob/v.3.0.5/src/wfp.cpp#L114
-			// src: https://github.com/henrypp/simplewall/blob/v.3.1.1/src/wfp.cpp#L150
+			// src: upstream v.2.4.6 main.cpp#L8833
+			// src: upstream v.3.0.5 wfp.cpp#L114
+			// src: upstream v.3.1.1 wfp.cpp#L150
 			else if (RtlEqualSid (&ace->SidStart, &SeEveryoneSid))
 			{
 				if (((ace->Mask & ~(FWPM_ACTRL_CLASSIFY | FWPM_ACTRL_OPEN)) & (FWPM_GENERIC_EXECUTE | FWPM_GENERIC_READ)) != 0)
@@ -190,10 +190,10 @@ VOID _app_setenginesecurity (
 
 			// versions of SW before v3.0.5 added Carte blanche for current user
 			//
-			// src: https://github.com/henrypp/simplewall/blob/v.2.3.12/src/main.cpp#L8273
-			// src: https://github.com/henrypp/simplewall/blob/v.2.3.13/src/main.cpp#L8354
-			// src: https://github.com/henrypp/simplewall/blob/v.2.4.6/src/main.cpp#L8815
-			// src: https://github.com/henrypp/simplewall/blob/v.3.0.5/src/wfp.cpp#L96
+			// src: upstream v.2.3.12 main.cpp#L8273
+			// src: upstream v.2.3.13 main.cpp#L8354
+			// src: upstream v.2.4.6 main.cpp#L8815
+			// src: upstream v.3.0.5 wfp.cpp#L96
 			if (RtlEqualSid (&ace->SidStart, config.builtin_current_sid))
 			{
 				if ((ace->Mask == (FWPM_GENERIC_ALL | DELETE | WRITE_DAC | WRITE_OWNER)))
@@ -202,9 +202,9 @@ VOID _app_setenginesecurity (
 
 			// versions of SW before v3.1.1 added Carte blanche for Everyone
 			//
-			// src: https://github.com/henrypp/simplewall/blob/v.2.4.6/src/main.cpp#L8820
-			// src: https://github.com/henrypp/simplewall/blob/v.3.0.5/src/wfp.cpp#L101
-			// src: https://github.com/henrypp/simplewall/blob/v.3.1.1/src/wfp.cpp#L137
+			// src: upstream v.2.4.6 main.cpp#L8820
+			// src: upstream v.3.0.5 wfp.cpp#L101
+			// src: upstream v.3.1.1 wfp.cpp#L137
 			else if (RtlEqualSid (&ace->SidStart, &SeEveryoneSid))
 			{
 				if (((ace->Mask & ~(FWPM_ACTRL_CLASSIFY | FWPM_ACTRL_OPEN)) & (FWPM_GENERIC_ALL)) != 0)
