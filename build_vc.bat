@@ -1,34 +1,35 @@
 @echo off
 @setlocal enableextensions
-rem @cd /d "%~dp0\..\"
+cd /d "%~dp0"
 
-if exist "%ProgramFiles%\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvarsall.bat" (
-	call "%ProgramFiles%\Microsoft Visual Studio\2022\Community\VC\Auxiliary\Build\vcvarsall.bat" amd64_arm64
-	goto start
+rem Builds NapWall (Release x64) with Visual Studio 2026 or 2022.
+rem Output: bin\64\NapWall.exe. Needs internet once to restore the NuGet package.
+
+set "VSWHERE=%ProgramFiles(x86)%\Microsoft Visual Studio\Installer\vswhere.exe"
+
+if not exist "%VSWHERE%" (
+	echo Visual Studio not found...
+	goto end
 )
 
-if exist "%ProgramFiles%\Microsoft Visual Studio\2022\Professional\VC\Auxiliary\Build\vcvarsall.bat" (
-	call "%ProgramFiles%\Microsoft Visual Studio\2022\Professional\VC\Auxiliary\Build\vcvarsall.bat" amd64_arm64
-	goto start
+for /f "usebackq tokens=*" %%i in (`"%VSWHERE%" -latest -requires Microsoft.Component.MSBuild -find MSBuild\**\Bin\MSBuild.exe`) do set "MSBUILD=%%i"
+
+if not defined MSBUILD (
+	echo MSBuild not found...
+	goto end
 )
 
-echo VS 2022 not found...
+rem VS 2026 (18.x) ships toolset v145, VS 2022 (17.x) ships v143
+set "TOOLSET=v143"
+for /f "usebackq tokens=1 delims=." %%v in (`"%VSWHERE%" -latest -property installationVersion`) do if "%%v"=="18" set "TOOLSET=v145"
 
-goto end
-
-:start
-
-msbuild simplewall.sln -property:Configuration=Release -property:Platform=x86 -verbosity:normal
+"%MSBUILD%" simplewall.vcxproj -restore -p:RestorePackagesConfig=true -p:Configuration=Release -p:Platform=x64 -p:PlatformToolset=%TOOLSET% "-p:OutDir=%~dp0bin\64\\" "-p:SolutionDir=%~dp0\" -verbosity:minimal -nologo
 if %ERRORLEVEL% neq 0 goto end
 
-msbuild simplewall.sln -property:Configuration=Release -property:Platform=x64 -verbosity:normal
-if %ERRORLEVEL% neq 0 goto end
-
-msbuild simplewall.sln -property:Configuration=Release -property:Platform=ARM64 -verbosity:normal
-if %ERRORLEVEL% neq 0 goto end
+echo.
+echo Built bin\64\NapWall.exe
+echo To make the installer: powershell -ExecutionPolicy Bypass -File installer\build_installer.ps1
 
 :end
-
-echo done...
 
 pause
