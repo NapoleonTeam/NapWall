@@ -1,0 +1,42 @@
+name: Build
+
+# Builds NapWall from this repository on every push, so anyone can check
+# that the published source compiles into the app.
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up MSBuild
+        uses: microsoft/setup-msbuild@v2
+
+      - name: Build Release x64
+        shell: pwsh
+        run: >
+          msbuild simplewall.vcxproj -restore
+          -p:RestorePackagesConfig=true
+          -p:Configuration=Release
+          -p:Platform=x64
+          "-p:OutDir=$env:GITHUB_WORKSPACE\bin\64\\"
+          "-p:SolutionDir=$env:GITHUB_WORKSPACE\\"
+          -verbosity:minimal -nologo
+
+      - name: Upload NapWall.exe
+        uses: actions/upload-artifact@v4
+        with:
+          name: NapWall-x64
+          path: bin/64/NapWall.exe
+          if-no-files-found: error

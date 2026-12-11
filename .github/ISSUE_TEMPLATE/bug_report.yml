@@ -1,33 +1,33 @@
 name: Bug report
-title: "[Bug]"
-description: Let me know about crash or existing functionality not working like it should.
+title: "[Bug] "
+description: Report a crash or a NapWall feature that does not work as it should.
 labels: [ "bug" ]
 body:
   - type: markdown
     attributes:
-      value: Thanks for taking the time to fill out this bug report!
+      value: Thanks for taking the time to report a bug in NapWall!
   - type: checkboxes
     id: checklist
     attributes:
       label: Checklist
       options:
-        - label: I have used the search function to see if someone else has already submitted the same bug report.
+        - label: I searched the existing issues and this bug is not reported yet.
           required: true
         - label: I will describe the problem with as much detail as possible.
           required: true
   - type: input
     id: version
     attributes:
-      label: App version
-      description: What the application version do you use.
-      placeholder: x.y.z
+      label: NapWall version
+      description: Shown in Settings > About.
+      placeholder: 1.0.0
     validations:
       required: true
   - type: input
     id: windows_version
     attributes:
       label: Windows version
-      description: What Windows version do you use.
+      placeholder: Windows 11 24H2
     validations:
       required: true
   - type: textarea
@@ -35,24 +35,23 @@ body:
     attributes:
       label: Steps to reproduce
       placeholder: |
-        1. Go to '…'
-        2. Click on '…'
-        3. Scroll down to '…'
-        4. etc.
+        1. Open '...'
+        2. Click '...'
+        3. See error
     validations:
       required: true
   - type: textarea
     id: expected
     attributes:
       label: Expected behavior
-      description: After following the steps, what did you think application would do?
+      description: What did you expect NapWall to do?
     validations:
       required: false
   - type: textarea
     id: actual
     attributes:
       label: Actual behavior
-      description: What did application do instead? Screenshots might help.
+      description: What did NapWall do instead? Screenshots help.
     validations:
       required: true
   - type: textarea
@@ -60,7 +59,6 @@ body:
     attributes:
       label: Logs
       description: |
-        - If application have debug log insert it here.
-        - If application have crash dump please attach it here.
+        Attach the debug log from the profile folder (%APPDATA%\NAPLEON\NapWall) if there is one.
 
-        Tip: You can attach images, log files or crash dumps by clicking this area to highlight it and then dragging files in.
+        Tip: drag images or log files into this box to attach them.
