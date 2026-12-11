@@ -17,8 +17,13 @@ jobs:
   build:
     runs-on: windows-latest
     steps:
+      # actions/checkout cannot fetch SHA-256 repositories; plain git clone can
       - name: Checkout
-        uses: actions/checkout@v4
+        shell: pwsh
+        run: |
+          git clone --quiet "https://github.com/$env:GITHUB_REPOSITORY.git" .
+          git checkout --quiet $env:GITHUB_SHA
+          git log -1 --oneline
 
       - name: Set up MSBuild
         uses: microsoft/setup-msbuild@v2
